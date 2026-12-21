@@ -1,8 +1,10 @@
 <p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="docs/badges/compact.svg">
-    <img src="docs/badges/header.svg" width="100%" alt="BARROS Spatial · Agent kit for building your own 3D worlds">
-  </picture>
+  <a href="https://apotheosys1982.github.io/barros-spatial-agent-kit/">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/landing/banner-mobile.jpg">
+      <img src="docs/landing/banner.jpg" width="100%" alt="BARROS Spatial · Build your own 3D worlds with an AI agent. Open the landing page.">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
@@ -10,6 +12,8 @@
   <a href="docs/first-asset.md"><img src="docs/badges/asset.svg" alt="Create your first asset"></a> &nbsp;
   <a href="docs/workflows.md"><img src="docs/badges/workflows.svg" alt="Explore all thirteen workflows"></a>
 </p>
+
+[Open BARROS Spatial](https://apotheosys1982.github.io/barros-spatial-agent-kit/) to copy the agent prompt or download the kit.
 
 ## Give this repository to your agent
 

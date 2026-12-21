@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>BARROS Spatial · Agent kit</title>
+  <meta name="description" content="Build your own 3D worlds with an AI agent. Get the agent prompt, 13 production workflows and an offline Blender starter.">
+  <meta name="theme-color" content="#0d223d">
+  <link rel="canonical" href="https://apotheosys1982.github.io/barros-spatial-agent-kit/">
+  <meta property="og:url" content="https://apotheosys1982.github.io/barros-spatial-agent-kit/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BARROS Spatial · Agent kit">
+  <meta property="og:description" content="Build your own 3D worlds with an AI agent.">
+  <meta property="og:image" content="https://apotheosys1982.github.io/barros-spatial-agent-kit/docs/landing/banner.jpg">
+  <meta property="og:image:alt" content="BARROS Spatial over a twilight mountain valley with a wireframe ridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="docs/landing/peaks.svg">
+  <link rel="stylesheet" href="docs/landing/site.css">
+  <script defer src="docs/landing/copy.js"></script>
+</head>
+<body>
+  <picture aria-hidden="true">
+    <source media="(max-aspect-ratio: 4/5)" srcset="docs/landing/valley-mobile.webp">
+    <img class="valley" src="docs/landing/valley.webp" fetchpriority="high" alt="">
+  </picture>
+  <header>
+    <span class="brand"><img src="docs/landing/peaks.svg" alt="">Agent kit</span>
+    <nav aria-label="Documentation">
+      <a href="https://github.com/Apotheosys1982/barros-spatial-agent-kit/blob/main/AGENTS.md">Agent guide</a>
+      <a href="https://github.com/Apotheosys1982/barros-spatial-agent-kit/blob/main/docs/workflows.md">Workflows</a>
+      <a href="https://github.com/Apotheosys1982/barros-spatial-agent-kit">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <h1>BARROS Spatial</h1>
+    <p>Build your own 3D worlds with an <strong>AI agent.</strong></p>
+    <div class="actions">
+      <button type="button" id="copy" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="15" height="16" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/></svg>
+        <span aria-live="polite">Copy agent prompt</span>
+      </button>
+      <noscript><a href="https://github.com/Apotheosys1982/barros-spatial-agent-kit#give-this-repository-to-your-agent">Agent prompt</a></noscript>
+      <a href="https://github.com/Apotheosys1982/barros-spatial-agent-kit/archive/refs/heads/main.zip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M2 17v5h20v-5"/></svg>
+        Download kit
+      </a>
+    </div>
+  </main>
+  <footer>
+    <span>John Barros</span>
+    <a href="https://github.com/Apotheosys1982/barros-spatial-agent-kit/blob/main/docs/first-asset.md">Create your first asset <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-8-8 8 8-8 8"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="manual">
+    <form method="dialog">
+      <label id="manual" for="prompt">Select and copy the agent prompt</label>
+      <textarea id="prompt" rows="10" readonly>Read AGENTS.md in https://github.com/Apotheosys1982/barros-spatial-agent-kit. My project is [describe the scene, character or object] for [target device and use]. Inventory my tools first. Create one original asset, preserve an editable master, export a GLB and give me the verification record. Work locally by default. Ask before spending credits, uploading my files or publishing anything. Show me what you actually tested and what still needs my review.</textarea>
+      <button>Close</button>
+    </form>
+  </dialog>
+</body>
+</html>
