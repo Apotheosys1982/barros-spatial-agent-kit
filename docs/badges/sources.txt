@@ -1,0 +1,6 @@
+ShieldCN • generated SVG badges and header
+header.svg  https://shieldcn.dev/header/graph.svg?title=BARROS+Spatial&subtitle=Agent+kit+%C2%B7+Build+your+own+3D+worlds&mode=dark&width=800&height=240&logo=lu:MountainSnow&logoColor=ff873e&bg=0b1b30&subtitleColor=b7d9ea&border=false
+compact.svg  https://shieldcn.dev/header/graph.svg?title=BARROS+Spatial&subtitle=Agent+kit+%C2%B7+Build+your+own+3D+worlds&mode=dark&width=480&height=210&logo=lu:MountainSnow&logoColor=ff873e&bg=0b1b30&subtitleColor=b7d9ea&border=false
+agent.svg  https://shieldcn.dev/badge/Start-Agent_guide-ba4811.svg?logo=lu:Bot&variant=default&mode=light
+asset.svg  https://shieldcn.dev/badge/Create-First_asset-164e78.svg?logo=lu:Box&variant=default&mode=light
+workflows.svg  https://shieldcn.dev/badge/Explore-Workflows-087a74.svg?logo=lu:Layers&variant=default&mode=light

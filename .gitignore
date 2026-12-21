@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.env*
+*.blend*
+*.glb
+*.gltf
+*.fbx
+*.bin
+*.mp4
+*.zip
+*.ckpt
+*.safetensors
+work/
+output/
+.DS_Store
