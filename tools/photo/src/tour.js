@@ -46,6 +46,11 @@ export function controls(rf){
  $('brand').onclick=$('exit').onclick=home
  $('plan').onclick=()=>{keys.clear();$('map').showModal()}
  $('quality').onchange=e=>{view.setProfile(e.target.value);dirty=true}
+ // Only an explicit link or the existing control can change display resolution.
+ if(new URLSearchParams(location.search).get('quality')==='balanced'){
+  $('quality').value='balanced'
+  view.setProfile('balanced')
+ }
  $('close').onclick=()=>$('map').close()
  $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
  for(let [id,label,x,z] of rf.spec.destinations || [['living','Living',32,55],['kitchen','Kitchen',31,18],['bedroom','Bedroom',79,53],['bath','Bath',78,16],['porch','Porch',50,87]]){

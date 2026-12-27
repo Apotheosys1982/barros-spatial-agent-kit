@@ -5,7 +5,7 @@
   "station": {
     "build.mjs": "9253074ae0db0fb808bc29dcabdac0d30bde847e338f432c89b27b7de62da754",
     "src/main.js": "ab5a5e17426c4727536874d5f7bbd6e5b6edba1252d10610a6a46176120d6698",
-    "src/tour.js": "632006f927e69aa6f452e02c0f2240edb6b590101b09628eac0688b11942059c",
+    "src/tour.js": "eb58d5ada06a32cfae83ef9ef7e6033890ecd52426eecec10693cfc413010d89",
     "properties/pack.mjs": "e41ef3d4aad322e125081894c3809bc16591a6c6c61def944eb8db88111e50d6",
     "properties/rooms.js": "c6a19ec2fa3e0ad8035240f687fcc79957eb893fa3e0967918e1229b61c536c0",
     "properties/courtyard-1/scene.js": "e066ea357161eab0ab9f8a708870563d500e4e4346043b8dfd6046b27eabc882",
@@ -23,7 +23,7 @@
     "properties/transport.mjs": "3f36fc891227e08f5ef57cffdd1d689a1604e4732db4acd0332a4b914ef7bca4"
   },
   "engine": {
-    "src/backend.js": "eab7a26cc89d8dfb5faa98b500d2d35ecf24e8d66f68c220915156048b86b962",
+    "src/backend.js": "6a2173638ce87af140b36ca5e15e130ba9fcd4bc9c81dee45cb758121194e14d",
     "src/contract.js": "5c51d66a98ba52e3a44d01687211692cfa913233b3dd22fff5f452ae6865a86d",
     "src/day.js": "85f4551ae4a9fc31854012929515dbe438fd38800a54d2ed21cce3da91d83d74",
     "src/decode.js": "21e437c1f6fe7819c3ec123a414be92206959f5ae5f6ea06984203d741fc8585",
@@ -47,7 +47,7 @@
     "src/residency.js": "e5072ea178a75557baff8c997737f2f3d6d274d53d0b9e271e067d7903a0d18a",
     "src/streams.js": "f72470a6bdf9ef3385932227762e268c2ba90c2ebe238fe788f2bc7eef7374e5",
     "src/tiers.json": "3e0306ec12ac90c7d34cfa531442839cfff044e5906b17455ae8134b505185b6",
-    "src/vision.js": "d0d97be56b47548ca74c809e5e05bd3c86f6614373ef9f6a1d2ccdb48912a412",
+    "src/vision.js": "7756ae5e01b288dd01ce4c42317e5533bf94db88352fa349a094e0454dc625e6",
     "kit/ashlar.js": "3d770374a38cddf34b4ac49ce3ef1d33093650a4c26d1f056d79296f54f56fc0",
     "kit/clearance.js": "f944cfa19e4418196bd3a267ee76fedf496d323d73999468dbf935ffd21e29ff",
     "kit/furniture.js": "b41257b7d95947fcc99db2c2413dd0e100ff3ca0aa9652a9a4fc3367f433fa86",

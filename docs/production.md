@@ -28,3 +28,5 @@ Follow the [Backyard critic brief](https://github.com/RezAIT00/agent-demos/blob/
 ### Mobile delivery check
 
 Run `python3 tools/preview.py PROJECT PINNED_ARROYO_CHECKOUT` on fresh output. Add `--gallery` only when packaging a public gallery at `/compare/`. Run `python3 tests/mobile-delivery.py PROJECT` before uploading. Require gzip, bounded 1.5 MB parts, timed body reads, retries and exact reconstruction of the approved offline scene with its safe area CSS. Open the authorized Netlify address anonymously with WebKit and Chrome, exercise walk mode and interrupt the transfer to check recovery. A successful desktop load does not establish physical phone access.
+
+An explicit `?quality=balanced` initializes the existing quality selector to Balanced. Native remains the default. Verify the drawing buffer in both orientations and switch back to Native through Floor plan. Keep camera, light, content and display size fixed in comparisons. Do not report emulation as a measurement of a physical phone.
