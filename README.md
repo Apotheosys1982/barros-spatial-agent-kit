@@ -57,3 +57,18 @@ The showcases are optional examples. No game downloads, BARROS production files,
 ## Engine ownership
 
 [Spatial inheritance and release limits](ARCH-001.md) · [Qualification receipt](ARCH-001.json)
+
+### Use the existing Arroyo template
+
+Follow the Spatial recovery procedure in 09_Verification/Arroyo-Preflight/recovery. Place the isolated Photo station, reviewed content, candidate RenderForge and project beneath one parent with the locked Three.js, esbuild and meshoptimizer dependencies. Keep the sealed original outside this directory.
+
+```sh
+python3 tools/spatial.py init project --kind environment --brief "Property walkthrough"
+python3 tools/spatial.py prepare-photo /path/to/recovered/Photo station
+cp project/authoring/arroyo.example.json project/authoring/property.json
+python3 tools/spatial.py assemble project engine station station
+```
+
+Open project/runtime/docs/index.html. For a new property use a fresh directory and the rooms-1 binding described in tools/photo/properties/rooms.js and pack.mjs. The trusted content package exports compile, sceneData, world and pass from src/model.js, scene.js, render.js and nav.js. It supplies verified fields, material sources and the existing movement adapter. Author room positions, support areas, route and zones as data. Validate the geometry against the lighting receipts before assembly. A building outside the registered contracts needs an extension in the shared template. Never run visitor code as a content package.
+
+For an offline review export, save the actual landing capture as evidence/desktop-landing.jpg in the project. Run python3 tools/preview.py project /path/to/solace-arroyo at 50833b2. This uses the pinned site builder and verified loader. Site identity and approval remain separate release requirements.

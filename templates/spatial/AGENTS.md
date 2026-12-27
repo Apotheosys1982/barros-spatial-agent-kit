@@ -1,0 +1,5 @@
+# Architectural walkthroughs
+
+Use the Solace Arroyo Photo station for player, controls, compact texture verification, offline packaging and the existing build-site.py loader. Supply reviewed property inputs in authoring/property.json. Select courtyard-1 only for its supported envelope. For a different plan supply a reviewed rooms-1 binding with model, room bounds, clearances, authored cameras, light fields and material assets. Never stretch an Arroyo shell or silently fall back to another viewer. Reuse the approved entry, compile through assemble, and compare runtime captures on both consumers after every change. Respect restricted source and asset custody.
+
+Keep approved photo references outside deployment. Follow BRS-VIS-002 and EIL-134. Inspect matched interactive and physical renders with fixed camera, scene and resolution across three assembled adjustments. Record concrete defects, changed implementation, observed results, outstanding issues and independent reviewer evidence. Demonstrate a third unrelated property. Require operator visual and publication decisions separately.

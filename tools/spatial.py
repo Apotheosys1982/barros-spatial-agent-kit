@@ -10,6 +10,11 @@ import struct
 import subprocess
 import sys
 
+if __package__:
+    from . import visual
+else:
+    import visual
+
 TOOLS = Path(__file__).resolve().parent
 FILES = ("brief.json", "provenance.json", "master/asset.blend", "runtime/asset.glb")
 
@@ -35,6 +40,7 @@ def init(root, kind, brief, **options):
         "order":"BRS-ARCH-001", "selected":[], "state":"unresolved",
         "registry":"https://github.com/Apotheosys1982/barros-spatial/blob/main/03_Registries/spatial-components.json",
         "available":json.loads((TOOLS/"engine-pins.json").read_text())})
+    if kind=="environment": visual.create(root)
     save(root / "brief.json", dict(kind=kind, brief=brief, units="metres", **options))
     save(root / "provenance.json", {
         "inputs": [], "method": "Record the modeling steps and tool versions",
@@ -107,7 +113,17 @@ def main():
         if name == "demo":
             cmd.add_argument("--height", type=float, default=1.8)
             cmd.add_argument("--color", default="168C81")
+    prepare=sub.add_parser("prepare-photo")
+    for key in ("source","station"):prepare.add_argument(key,type=Path)
+    study=sub.add_parser("assemble")
+    for key in ["output","engine","station","content"]:study.add_argument(key,type=Path)
     args = cli.parse_args()
+    if args.command=="prepare-photo":
+        visual.prepare(args.source.resolve(),args.station.resolve())
+        return
+    if args.command=="assemble":
+        visual.build(*(p.resolve() for p in (args.output,args.engine,args.station,args.content)))
+        return
     exe = blender()
     if args.command == "doctor":
         print("Python",sys.version.split()[0])
