@@ -1,0 +1,11 @@
+{
+  "order": "BRS-ARCH-001",
+  "status": "bootstrap and integrity tested",
+  "pins": "bb2e31f94094558a59ec2798f72b7380d9878e61e173328550fe7916afd37fc2",
+  "tests": 6,
+  "command": "python3 -B -m unittest discover -s tests -p 'test*.py'",
+  "limitations": [
+    "New plans are unresolved until a project selects dependencies.",
+    "No Blender execution required or claimed."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "LightForge": {
+    "repository": "https://github.com/Apotheosys1982/barros-lightforge",
+    "qualifiedVersion": "0.2.1-rc.1",
+    "sha256": "5a8721ca4630159ad14e1dc2a1dd9f290b9b770232d5335726015f325dbfaecc",
+    "url": "https://github.com/Apotheosys1982/barros-lightforge/releases/download/v0.2.1-rc.1/barros-lightforge-0.2.1-rc.1.tgz",
+    "entry": "src/index.js"
+  },
+  "RenderForge": {
+    "repository": "https://github.com/Apotheosys1982/barros-renderforge",
+    "qualifiedVersion": "2.0.0-rc.2",
+    "sha256": "5071cb6a2fb33eb33ac2f814ec5aade4e1f96ad35ba779a891ed925a8d4460d9",
+    "url": "https://github.com/Apotheosys1982/barros-renderforge/releases/download/v2.0.0-rc.2/barros-renderforge-2.0.0-rc.2.tgz",
+    "entry": "src/index.js"
+  },
+  "ReplayForge": {
+    "repository": "https://github.com/Apotheosys1982/barros-replayforge",
+    "qualifiedVersion": "0.1.0",
+    "sha256": "03af036108220cb90ea388d4e51b91e4c3c1d28316b54ad91c45f550b90a1bc3",
+    "url": "https://github.com/Apotheosys1982/barros-replayforge/releases/download/v0.1.0/barros-replayforge-0.1.0.tgz",
+    "entry": "src/index.js"
+  },
+  "WorldForge": {
+    "repository": "https://github.com/Apotheosys1982/barros-worldforge",
+    "qualifiedVersion": "0.2.1-rc.1",
+    "sha256": "6f8230eedbdd399e0bb2679b0e4aea81ec467740085233fd82bbb5a228ff220a",
+    "url": "https://github.com/Apotheosys1982/barros-worldforge/releases/download/v0.2.1-rc.1/barros-worldforge-0.2.1-rc.1.tgz",
+    "entry": "src/index.js"
+  }
+}

@@ -53,3 +53,7 @@ The showcases are optional examples. No game downloads, BARROS production files,
 ---
 
 <sub>John Barros · BARROS Spatial &nbsp; / &nbsp; <a href="docs/badges/sources.txt">ShieldCN artwork</a> · <a href="docs/tools.md">Tool directory</a> · <a href="docs/verification.md">Verification checklist</a></sub>
+
+## Engine ownership
+
+[Spatial inheritance and release limits](ARCH-001.md) · [Qualification receipt](ARCH-001.json)

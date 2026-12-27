@@ -31,6 +31,10 @@ def init(root, kind, brief, **options):
     root.mkdir(parents=True, exist_ok=False)
     for name in ("reference", "master", "runtime", "evidence"):
         (root / name).mkdir()
+    save(root / "engine-plan.json", {
+        "order":"BRS-ARCH-001", "selected":[], "state":"unresolved",
+        "registry":"https://github.com/Apotheosys1982/barros-spatial/blob/main/03_Registries/spatial-components.json",
+        "available":json.loads((TOOLS/"engine-pins.json").read_text())})
     save(root / "brief.json", dict(kind=kind, brief=brief, units="metres", **options))
     save(root / "provenance.json", {
         "inputs": [], "method": "Record the modeling steps and tool versions",
@@ -71,6 +75,10 @@ def snapshot(root):
     for name in FILES[:2]:
         if not isinstance(json.loads((root / name).read_bytes()), dict):
             raise ValueError(f"Expected a JSON object in {name}")
+    plan=root/"engine-plan.json"
+    if plan.exists():
+        if plan.is_symlink(): raise ValueError("Linked engine plan")
+        hashes[plan.name]=hashlib.sha256(plan.read_bytes()).hexdigest()
     return {"sha256":hashes, "glb":inspect_glb(root / FILES[-1])}
 
 

@@ -65,3 +65,5 @@ python3 tools/spatial.py init ../harbor --kind environment --brief "A tidal harb
 ```
 
 This creates a brief and folders. Your agent follows [the workflow map](workflows.md) to model the actual subject. Only demo automatically creates geometry. If the agent cannot run desktop programs, have it deliver the brief, modeling steps and scripts for an environment that can. Keep all work local until you decide to share it.
+
+New projects start with an unresolved engine-plan.json. Resolve against the registry before coding. The local GLB check only verifies asset custody. Run the Spatial release gate before promotion.

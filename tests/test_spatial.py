@@ -57,3 +57,19 @@ class TestProject(unittest.TestCase):
         self.master.unlink()
         with self.assertRaisesRegex(ValueError, "Missing"):
             spatial.snapshot(self.root)
+
+class InheritanceTest(unittest.TestCase):
+    def test_new_plan_pinned_and_stale_edit_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve()/'case'
+            spatial.init(root,'prop','Fresh scope')
+            f=root/'engine-plan.json'
+            plan=json.loads(f.read_text())
+            self.assertEqual(plan['state'],'unresolved')
+            self.assertEqual(len(plan['available']['RenderForge']['sha256']),64)
+            (root/'master/asset.blend').write_bytes(b'fixture')
+            (root/'runtime/asset.glb').write_bytes(fixture())
+            spatial.check(root,True)
+            f.write_text('{}')
+            with self.assertRaisesRegex(ValueError,'Content changed'):
+                spatial.check(root)
