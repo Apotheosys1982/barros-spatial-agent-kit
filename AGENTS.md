@@ -31,3 +31,7 @@ Recover → Resolve → Consume → Extend → Verify → Propagate.
 ## Architectural properties · BRS-VIS-002
 
 Start with the existing Solace Arroyo Photo compiler, material conversion, entry point, controls, compression, lighting and delivery process. Resolve the published engine lock and recover the exact historical consumer before changing the shared implementation. Keep property dimensions, furnishing, route, sources, light fields and spatial constraints in their owner profile. Never fork a player to avoid a binding problem. Recover the shared template through the Spatial Agent Kit. Compare results visually across baseline, candidate and an unrelated third scene. Require three documented refinement rounds and independent operator judgment. Build reproducibility, feature execution and photographic acceptance are separate. This review branch grants no permission to deploy.
+
+### Assembled quality review
+
+Use the [shared property process](docs/production.md) at every new property, upgrade and recovery. Kit-owned world, transport, assembly and review modules stay in the production path. Never add a property player or renderer. Reject missing asset roles and old geometry receipts. Run the scoped desktop, touch, independent physical and historical comparisons. Read the visual findings before claiming a fix. A wire-up, an output hash or a working URL cannot clear a rejected image.

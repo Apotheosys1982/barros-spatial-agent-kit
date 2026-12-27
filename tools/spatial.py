@@ -116,13 +116,14 @@ def main():
     prepare=sub.add_parser("prepare-photo")
     for key in ("source","station"):prepare.add_argument(key,type=Path)
     study=sub.add_parser("assemble")
-    for key in ["output","engine","station","content"]:study.add_argument(key,type=Path)
+    study.add_argument('--bake',action='store_true',help='Generate absent fields in a new authorized content package')
+    for key in ["output","engine" ,"station","content"]:study.add_argument(key,type=Path)
     args = cli.parse_args()
     if args.command=="prepare-photo":
         visual.prepare(args.source.resolve(),args.station.resolve())
         return
     if args.command=="assemble":
-        visual.build(*(p.resolve() for p in (args.output,args.engine,args.station,args.content)))
+        visual.build(*(p.resolve() for p in (args.output,args.engine,args.station,args.content)),bake=args.bake)
         return
     exe = blender()
     if args.command == "doctor":

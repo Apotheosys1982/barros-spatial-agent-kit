@@ -2,7 +2,7 @@ import * as T from 'three'
 import {resolve} from 'node:path'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-export async function assemble(root,engine,asset,settings){
+export async function assemble(root,engine,asset,settings,stock){
  const [{encode},{decode},{recipes},{transplant},{compile},{sceneData}]=await Promise.all([
   'src/encode.js','src/decode.js','src/materials.js','kit/scatter.js'
  ].map(k=>import(resolve(engine,k))).concat(['model','scene'].map(k=>import(resolve(root,'src',k+'.js')))))
@@ -12,6 +12,23 @@ export async function assemble(root,engine,asset,settings){
   m.userData={span:recipes[k]?.[0]??1,key:k};return m
  }
  const {assemblies,...plan}=sceneData(scene,model,surface)
+ const roles=new Map()
+ for(const [name,node] of Object.entries(assemblies)){
+   node.traverse(o=>{
+     if(!o.userData.fixtureRole)return
+     const role=o.userData.fixtureRole
+     if(roles.has(role))throw Error('Conflicting fixture '+role)
+     roles.set(role,name)
+   })
+ }
+ for(const {source,host,role} of settings.fittings){
+   if(settings.coverage[source]!==host||!role||roles.has(role))throw Error('Unbound or duplicate fixture '+source)
+   roles.set(role,source)
+ }
+ const fittings=stock.bind(assemblies,settings.fittings)
+ for(const target of Object.values(settings.coverage)){
+   if(!assemblies[target]?.children.length)throw Error('Empty assembly for '+target)
+ }
  const detail={}
  if(settings.planting){
   await decode(asset,library,surface,[])
@@ -20,8 +37,9 @@ export async function assemble(root,engine,asset,settings){
    const supplied=settings.planting[i].beds
    const rectangles=supplied?supplied.map(([x,y,z,w,d])=>({x,y,z,w,d,...settings.planting[i].placement})):model.items.filter(o=>areas.includes(o.m)&&o.s==='box'&&o.w>.7&&o.d>.6)
     .map(o=>({x:o.x,z:o.z,y:o.y+o.h/2,w:o.w,d:o.d,...settings.planting[i].placement}))
-   detail[name]=(detail[name]||0)+transplant(assemblies.grove,template,rectangles,10023+i)
-   if(!detail[name])throw Error('Unpopulated asset '+name)
+   const count=transplant(assemblies[settings.lightingProfile.vegetation],template,rectangles,10023+i)
+   if(!count)throw Error('Unpopulated asset '+name)
+   detail[name]=(detail[name]||0)+count
   }
  }
  // Keep the authoritative assembly names. SurfaceInk receives real mapped material keys.
@@ -31,11 +49,33 @@ export async function assemble(root,engine,asset,settings){
   const key=surfaces[o.name]
   if(!Object.hasOwn(recipes,key))throw Error('Unknown surface finish')
   const old=o.material,span=old.userData.span
-  o.material=surface(key,old.color.getHex())
+  const tint=settings.surfaceTints?.[o.name]??old.color.getHex()
+  if(!Number.isInteger(tint)||tint<0||tint>0xffffff)throw Error('Invalid replacement tint')
+  o.material=surface(key,tint)
   const uv=o.geometry.attributes.uv,ratio=span/o.material.userData.span
   if(!uv)throw Error('Missing surface chart')
   for(let k=0;k<uv.count;k++)uv.setXY(k,uv.getX(k)*ratio,uv.getY(k)*ratio)
  })
+ const comparisons={}
+ for(const [source,destination] of Object.entries(settings.coverage)){
+   const [zone,key]=source.split('/'),baseline=stock.inventory[zone]?.assemblies[key]
+   if(!baseline)throw Error('Unknown baseline assembly '+source)
+   const materials=new Set()
+   let meshes=0,instances=0
+   const fitted=fittings.some(item=>item.source===source)
+   const node=assemblies[destination]
+   const target=fitted?node.children.find(o=>o.userData.source===source):node
+   target.traverse(o=>{
+     if(!o.isMesh)return
+     meshes++;instances+=o.count??1
+     materials.add(o.material.name)
+     if(o.material.userData.key&&!o.geometry.attributes.uv)throw Error('Unmapped surface '+o.name)
+   })
+   if(!meshes)throw Error('Empty role '+source)
+   const missing=baseline.materials.filter(m=>m&&!materials.has(m))
+   if(fitted&&(missing.length||meshes<baseline.meshes))throw Error('Source assembly degraded '+source)
+   comparisons[source]={destination,scope:fitted?'direct fitted assembly':'containing group only',meshes,instances,missing,visualAcceptance:false}
+ }
  const zones={},buffers={},counts={}
  for(const node of scene.children){
   const name=node.name
@@ -64,5 +104,5 @@ export async function assemble(root,engine,asset,settings){
   if(field!==proof.field||proof.source!==createHash('sha256').update(readFileSync(resolve(engine,'native/transport.cpp'))).digest('hex'))throw Error('Stale field '+day)
   transport[day]=field
  }
- return {buffers,plan:{...plan,assemblies:zones},receipt:{detail,counts,transport}}
+ return {buffers,plan:{...plan,assemblies:zones},receipt:{comparisons,lighting:{lighting:plan.lighting,practicals:plan.practicals},fittings,detail,counts,transport}}
 }

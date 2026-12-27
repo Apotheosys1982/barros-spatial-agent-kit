@@ -31,22 +31,29 @@ def resolve(root,engine,station):
         if (root/name).resolve()!=root/name:raise ValueError('Linked project input')
     return lock
 
-def build(root,engine,station,content):
+def build(root,engine,station,content,bake=False):
     lock=resolve(root,engine,station)
     data=json.loads((root/'authoring/property.json').read_text())
     if bool(data.get('courtyard')) == (data.get('kit')=='rooms-1'):
         raise ValueError('Choose exactly one approved content binding')
+    if not data.get('courtyard'):
+        for key in ('lightingProfile','coverage','zones','planting','fittings'):
+            if not data.get(key):raise ValueError('Missing property bindings '+key)
+        if (content/'src/render.js').exists():raise ValueError('Local renderer prohibited. Use the shared world.')
     # content is an operator-owned, reviewed source tree, never visitor input
     target=root/'runtime/docs'
     if (root/'evidence/inputs.json').exists():raise ValueError('Preserve the earlier build')
     target.mkdir(exist_ok=False)
-    env={**os.environ,'PHOTO':str(station),'RF':str(engine),'CONTENT':str(content),'COMPACT':'1','REVIEW':'1'}
+    env={**os.environ,'PHOTO':str(station),'RF':str(engine),'CONTENT':str(content),'COMPACT':'1','REVIEW':'1','FIELD_MODE':'bake' if bake else 'verify'}
     subprocess.run(['node',station/'build.mjs',root],env=env,cwd=station.parent,check=True)
     graph=json.loads((root/'evidence/inputs.json').read_text())
     resolved={(station.parent/p).resolve() for p in graph}
     for path in [station/'src/main.js',station/'src/tour.js',engine/'src/backend.js',engine/'src/lighting.js',engine/'src/materials.js']:
         if path not in resolved:raise ValueError('Missing shared source '+path.name)
-    if (content/'src/main.js').resolve() in resolved and content!=station:
+    if not data.get('courtyard'):
+        for path in [station/'properties/world.js',engine/'kit/volume.js',engine/'src/hybrid.js',engine/'src/facade.js',engine/'src/look.js',engine/'src/perceptual.js',engine/'src/residency.js']:
+            if path.resolve() not in resolved:raise ValueError('Missing standard path '+path.name)
+    if content!=station and any((content/'src'/entry).resolve() in resolved for entry in ['main.js','render.js']):
         raise ValueError('Unexpected project player')
     (root/'evidence/offline.json').write_text(json.dumps(dict(status='review',order=lock['order'],sha256=sha(target/'index.html'),graph=sha(root/'evidence/inputs.json')),indent=2)+'\n')
     print('Review only',target/'index.html')

@@ -1,3 +1,5 @@
+import {library} from './properties/library.mjs'
+import {fields} from './properties/transport.mjs'
 import {assemble} from './properties/pack.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -18,7 +20,22 @@ function file(id){
  if(sha(bytes)!==hash)throw Error('cache mismatch '+id)
  return bytes
 }
-const parcel=name?null:await assemble(resolve(process.env.CONTENT),resolve(process.env.RF),file('mesh-garden'),manifest)
+const owner=resolve(process.env.RF)
+const stock=await library(owner,file)
+const inventory=stock.inventory
+fs.writeFileSync(resolve(root,'evidence/library.json'),JSON.stringify(inventory,null,2))
+if(!name){
+ const coverage=manifest.coverage
+ for(const [zone,{assemblies}] of Object.entries(inventory))for(const key in assemblies){
+   const id=zone+'/'+key
+   const mapped=coverage?.[id]
+   if(!mapped||manifest.zones[mapped]!==zone)throw Error('Missing baseline role '+id)
+ }
+ if(!manifest.fittings?.length||!manifest.planting?.length)throw Error('No asset bindings')
+ const receipts=await fields(resolve(process.env.CONTENT),owner,manifest,stock,process.env.FIELD_MODE)
+ fs.writeFileSync(resolve(root,'evidence/transport.json'),JSON.stringify(receipts,null,2))
+}
+const parcel=name?null:await assemble(resolve(process.env.CONTENT),resolve(process.env.RF),file('mesh-garden'),manifest,stock)
 if(parcel)fs.writeFileSync(resolve(root,'evidence/assembly.json'),JSON.stringify(parcel.receipt,null,2))
 const parts=['house','rooms','garden'].map(k=>{
  const data=parcel?parcel.buffers[k]:file('mesh-'+k)

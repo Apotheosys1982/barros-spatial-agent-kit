@@ -1,7 +1,7 @@
 import {mineralFinish} from '@barros/renderforge/kit/mineral.js'
 import {residency} from '@barros/renderforge/src/index.js'
 import {compile} from 'content/src/model.js'
-import {world} from 'content/src/render.js'
+import {world} from './world.js'
 import {pass} from 'content/src/nav.js'
 import {walker} from 'content/dependencies/motion-adapter.js'
 import config from 'project/property.json'
@@ -42,7 +42,7 @@ export async function mount({scene,gl,cam,view,s,blocks,actual,spec,loads,compre
   cameras:[['street',...entry],['listing',...listing],...rooms.map((r,i)=>[ids[i],r.eye,r.target,64])],
   location:p=>rooms.find(r=>Math.abs(p.x-r.x)<=r.w/2&&Math.abs(p.z-r.z)<=r.d/2)?.name||config.outside})
  // Dynamic layers and glass remain resident. Never cull through a wall without an opaque boundary certificate.
- spec.resources={height:model.eaves,exteriorCell:'garden',canopy:'',movable:'grove',screen:'',occluders:[],
+ spec.resources={height:model.eaves,exteriorCell:'garden',canopy:'',movable:config.lightingProfile.vegetation,screen:'',occluders:[],
   priority:{house:1,rooms:1,garden:1},cells:{garden:['house'],house:['garden','rooms'],rooms:['house']},
   locate:p=>Math.abs(p.x)>model.width/2||Math.abs(p.z)>model.depth/2?'garden':'rooms',
   cellFor:(_key,zone)=>zone,lookAhead:.5,idleSeconds:10,budgetMS:33}

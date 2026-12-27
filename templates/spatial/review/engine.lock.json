@@ -3,11 +3,11 @@
   "order": "BRS-VIS-002",
   "status": "review",
   "station": {
-    "build.mjs": "1fada50f067cf8b1d47b91b6b9fe396b29eebf123fbb924d49ca4d1bb90c21b2",
+    "build.mjs": "9253074ae0db0fb808bc29dcabdac0d30bde847e338f432c89b27b7de62da754",
     "src/main.js": "ab5a5e17426c4727536874d5f7bbd6e5b6edba1252d10610a6a46176120d6698",
     "src/tour.js": "632006f927e69aa6f452e02c0f2240edb6b590101b09628eac0688b11942059c",
-    "properties/pack.mjs": "6e6ef2a7863da2af918b0b4175d0705efadf2dd13dbba771cbb33b8e67d661e6",
-    "properties/rooms.js": "93efc97065a12a0540dfe07aad2abe6c3ecc84e7fd4644fdfba1e49aac5c731b",
+    "properties/pack.mjs": "e41ef3d4aad322e125081894c3809bc16591a6c6c61def944eb8db88111e50d6",
+    "properties/rooms.js": "c6a19ec2fa3e0ad8035240f687fcc79957eb893fa3e0967918e1229b61c536c0",
     "properties/courtyard-1/scene.js": "e066ea357161eab0ab9f8a708870563d500e4e4346043b8dfd6046b27eabc882",
     "properties/courtyard-1/ir.js": "b6ba711b7be8bef05f4ee61c2cc96cd58cd8c4ae07dcea8f708dac39b11892ad",
     "core/ir.js": "55d3400bb8b546bb65cd162136decd03fb9a6da1ebb200888ff681759ed6a9b3",
@@ -17,7 +17,10 @@
     "gaussian/runtime.js": "c7eca3ccd4991c6d6df41c7e47167bc1fb2bb88dc281d0aabe14d1221a0571d5",
     "gaussian/tree.js": "fe6d039022d7f1942211a808779891799c0d67b5bb6a49e9d7b49f00e9bbc973",
     "gaussian/crown.json": "308efdb12a1ba73205cab709c8c85e77b64a4c16da4b40d08d6f063ee8540789",
-    "generated/Arroyo.json": "e4d756e2288a29c147a47a5183a590f671b696be3e3374af47511c3a586603eb"
+    "generated/Arroyo.json": "e4d756e2288a29c147a47a5183a590f671b696be3e3374af47511c3a586603eb",
+    "properties/world.js": "e1453d04be0572da875117e54ce4998badedd48ac9eadc1f1fd02297c8c77132",
+    "properties/library.mjs": "14ddc78c247ea6ea9a655682de12b6727d9c702c966054eb93874b0a666670f1",
+    "properties/transport.mjs": "3f36fc891227e08f5ef57cffdd1d689a1604e4732db4acd0332a4b914ef7bca4"
   },
   "engine": {
     "src/backend.js": "eab7a26cc89d8dfb5faa98b500d2d35ecf24e8d66f68c220915156048b86b962",
@@ -47,13 +50,15 @@
     "src/vision.js": "d0d97be56b47548ca74c809e5e05bd3c86f6614373ef9f6a1d2ccdb48912a412",
     "kit/ashlar.js": "3d770374a38cddf34b4ac49ce3ef1d33093650a4c26d1f056d79296f54f56fc0",
     "kit/clearance.js": "f944cfa19e4418196bd3a267ee76fedf496d323d73999468dbf935ffd21e29ff",
-    "kit/furniture.js": "9f9a1810c8ba02b03a9f96fbe2cbb38025ea9ac7d470f7c95700ec8df123d83c",
+    "kit/furniture.js": "b41257b7d95947fcc99db2c2413dd0e100ff3ca0aa9652a9a4fc3367f433fa86",
     "kit/meadow.js": "f833d3b5d214521f39fa2af7cdb39e8a112c6b3b809cf495606ae3872e23a08a",
     "kit/mineral.js": "783fd50907817a8246c708aee3b4fb387f554b7165f0e089fea2315e8c54cb02",
-    "kit/planting.js": "547c0fb3d5da4ca40b13fc765315e524d44a008acc3e703593acdefb22b9d99c",
+    "kit/planting.js": "8da6b3962b360d311499d564fbb436f6926e0164ffac8641b36a5515b9051f44",
     "kit/scatter.js": "84ad58a4a6831ffbdc629b1f29a28687fd1c69c7da9c8a107aa38ecaa832187b",
     "native/run.mjs": "6e32a5a0fd382e7bbd91b97ee588a877f40a3914edeffbf7ce71ee3b4c7b3d5e",
-    "native/transport.cpp": "ba8668714623d1c68d28d6685ccfed734413b70e3fba057d59e07c82c5b38036"
+    "native/transport.cpp": "ba8668714623d1c68d28d6685ccfed734413b70e3fba057d59e07c82c5b38036",
+    "kit/fit.js": "3d53ceea7add64ce3976818fff82be89d30b9a02dd6cde0d1bb9e70e6a3a4677",
+    "kit/volume.js": "41fde8b6c94153c1f6533008af77a37b062f6b000b94dbb036945703a6d29d75"
   },
   "stages": {
     "mesh-house": "9b3ab87a413f7d408170977bb1dcb1fe2890d257cc5146e513debf16a2a45034",
